@@ -1,0 +1,14 @@
+{
+  "name": "hig-1992-mcp",
+  "version": "1.0.0",
+  "description": "MCP server exposing distilled 1992 Macintosh Human Interface Guidelines: search, checklist, guided design review with elicitation.",
+  "type": "module",
+  "main": "server.mjs",
+  "bin": { "hig-1992-mcp": "server.mjs" },
+  "engines": { "node": ">=18" },
+  "scripts": { "start": "./run.sh", "test": "node test.mjs" },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "zod": "^3.25.0"
+  }
+}
