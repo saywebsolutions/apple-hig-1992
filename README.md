@@ -51,3 +51,54 @@ cd mcp && npm install && npm test          # spawns the server, exercises every 
 claude mcp add --scope user hig-1992 -- /abs/path/mcp/run.sh
 ```
 The data dir defaults to `mcp/data/` (a copy of `skill/hig-ux/references/`). Override it with `HIG_DATA_DIR`.
+
+## 3. Try it with another agent
+
+Paste this prompt into a Claude Code session on another machine:
+
+```text
+Set up and try out the "HIG UX" Claude skill and MCP server from
+https://github.com/saywebsolutions/apple-hig-1992 on this machine. They are built from Apple's 1992
+Macintosh Human Interface Guidelines, and every rule carries the book's page number.
+
+1. Clone the repo:
+   git clone https://github.com/saywebsolutions/apple-hig-1992.git ~/repos/apple-hig-1992
+   cd ~/repos/apple-hig-1992
+   Read README.md and skill/hig-ux/SKILL.md first.
+
+2. Install and test the MCP server:
+   cd mcp
+   If nvm is installed: nvm install && nvm use   (reads .nvmrc)
+   Otherwise you need Node 18 or newer.
+   npm install
+   npm test
+   The test starts the server, calls every tool, prompt and resource, and answers the
+   elicitation form. It must end with "ALL OK". If it doesn't, stop and report the exact output.
+
+3. Register the server with Claude Code (user scope):
+   With nvm:    claude mcp add --scope user hig-1992 -- "$PWD/run.sh"
+   Without nvm: claude mcp add --scope user hig-1992 -- "$(which node)" "$PWD/server.mjs"
+   Check it with: claude mcp list   (hig-1992 should show "Connected")
+
+4. Install the skill:
+   ln -s ~/repos/apple-hig-1992/skill/hig-ux ~/.claude/skills/hig-ux
+
+5. Tell me to restart Claude Code. Once I have, try each of these and show me the results:
+   a. hig_search query "default button destructive". Expect the p. 206 rules.
+   b. hig_checklist area "dialogs".
+   c. hig_review_design with design: "Web settings page with a modal 'Delete account' dialog
+      whose default (Enter) button is 'OK'; error text reads 'Error 42'". Don't pass audience
+      or focus. It should ask me for them (elicitation). Then write a findings list with
+      severity, guideline, page and fix.
+   d. The hig_alert_message prompt with situation "unsaved changes when closing a document".
+   e. Without the MCP tools, ask a UX question such as "how should I label the buttons on a
+      confirm-delete dialog?" and check that the hig-ux skill triggers and cites pages.
+
+Rules:
+- Cite only what the tools or the reference files return. Never invent a guideline or a page number.
+- Items tagged [mac-specific] are 1992 Mac details. Apply their general intent and label that as
+  your interpretation.
+- Report any step that fails, quoting the exact error. Don't work around it silently.
+
+To uninstall: claude mcp remove hig-1992 --scope user && rm ~/.claude/skills/hig-ux
+```
