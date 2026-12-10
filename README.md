@@ -52,6 +52,10 @@ claude mcp add --scope user hig-1992 -- /abs/path/mcp/run.sh
 ```
 The data dir defaults to `mcp/data/` (a copy of `skill/hig-ux/references/`). Override it with `HIG_DATA_DIR`.
 
+## Used by
+
+[sws-ui](https://github.com/saywebsolutions/sws-ui) ([live reference](https://saywebsolutions.github.io/sws-ui/)): a small, plain-CSS design system with Bootstrap 3 class names. Every design decision in it cites a page from this digest, listed in its [HIG.md](https://github.com/saywebsolutions/sws-ui/blob/main/HIG.md). It shows what the guidelines look like applied to the web: dimmed unavailable controls, an alert shape for each kind, modals placed one-fifth of the way down, and no default button on destructive actions.
+
 ## 3. Try it with another agent
 
 Paste this prompt into a Claude Code session on another machine:
